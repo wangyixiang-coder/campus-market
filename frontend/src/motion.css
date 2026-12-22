@@ -1,0 +1,71 @@
+/* Transient feedback layers never participate in layout or hit testing. */
+.motion-layer{position:fixed;box-sizing:border-box;background:none;border:0;padding:0;inset:auto;margin:0;overflow:hidden;pointer-events:none;z-index:9999;transform-origin:0 0}
+.motion-layer:popover-open{display:block}
+.motion-layer::backdrop{background:transparent;pointer-events:none}
+.cover-flight{border-radius:14px}
+.motion-layer.cover-flight .art{width:100%;height:100%;display:block;object-fit:cover;max-height:none;scale:1;animation:none;transform:none}
+.heart-flight{overflow:visible;color:#f34559;font:26px/28px sans-serif;text-shadow:0 2px 3px #57150032,0 0 1px white;text-align:center;transform-origin:center}
+.tap-wave{background:#ffe682}
+.field-ring{border:2px solid #ffcf24}
+.motion-layer.submit-done{display:grid;place-items:center;background:var(--action)}
+.submit-done i{width:17px;height:9px;rotate:-45deg;translate:0 -2px;border:solid var(--on-action);border-width:0 0 2px 2px}
+.network-note{z-index:85;width:max-content;max-width:calc(100vw - 32px);bottom:calc(92px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px}
+.network-note .buddy{flex:none;width:46px;margin:0}
+.market.bazaar .listing-grid .product-wrap :is(.heart,.peek){z-index:2}
+.market .brand-area .to-top{background:radial-gradient(circle closest-side,var(--wash) 86%,transparent 88%),conic-gradient(#edb800 var(--progress),var(--line) 0)}
+.market.bazaar .pull{display:flex;align-items:center;gap:4px;pointer-events:none;position:fixed;left:50%;z-index:17;margin:0;white-space:nowrap;border-radius:30px;background:var(--paper);color:var(--ink);font-size:13px;box-shadow:0 4px 16px #72470022;padding:4px 13px 4px 6px}
+.pull .buddy{width:46px;margin:0}
+.market.bazaar .filter-tags:empty{display:none}
+.market .filter-tags{position:relative}
+.market .filter-tags .tag-leave-active{pointer-events:none;position:absolute;z-index:1}
+.market .listing-grid[aria-busy=true]{opacity:.65}
+.market .listing-grid .product .cover .art.real{position:relative;z-index:1}
+.market .listing-grid .product .cover .viewed{z-index:2}
+.market img.art.real.shimmer{opacity:0}
+.market.bazaar>header nav .nav-add[aria-expanded=true] svg{rotate:45deg}
+html[data-skin] .privacy input[type=checkbox]{appearance:none;flex:none;width:40px;height:23px;min-height:0;border:1px solid var(--mute);background:var(--dim);border-radius:20px;padding:2px;margin:0;cursor:pointer}
+.privacy input[type=checkbox]::before{content:'';width:17px;height:17px;background:var(--mute);border-radius:50%;display:block}
+html[data-skin] .privacy input[type=checkbox]:checked{background:var(--action);border-color:transparent}
+.privacy input[type=checkbox]:checked::before{translate:17px 0;background:var(--on-action)}
+.privacy input[type=checkbox]:disabled{opacity:.55;cursor:default}
+@media(forced-colors:active){html[data-skin] .privacy input[type=checkbox]{appearance:auto}.privacy input[type=checkbox]::before{display:none}}
+.copy-action svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.copy-action.copied svg{color:#178052}
+html[data-skin=dark] .copy-action.copied svg{color:#70dcb1}
+@media(prefers-reduced-motion:no-preference){
+ .market .pull.flipping .buddy{animation:flip-bag .5s ease-out}
+ @keyframes flip-bag{to{rotate:1turn}}
+ .market.bazaar>header nav .nav-add svg{transition:rotate .23s cubic-bezier(.23,1.35,.36,1)}
+ .market.bazaar .billboard form{transition:scale .22s,box-shadow .22s}
+ .market.bazaar .billboard form:focus-within{scale:1.014 1.045}
+ html[data-skin] .market.bazaar .filters .chips button{position:relative;isolation:isolate}
+ html[data-skin] .market.bazaar .filters .chips button[aria-pressed=true]{background:transparent;overflow:visible}
+ .market.bazaar .filters .chips button[aria-pressed=true]::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--ink);border-radius:inherit;transform-origin:left center;pointer-events:none}
+ .market.bazaar .filters .chips .moving-pill[aria-pressed=true]::before{animation:slide-pill .235s cubic-bezier(.22,.72,.21,1)}
+ @keyframes slide-pill{from{transform:var(--pill-start)}72%{transform:scale(1.04,.94)}to{transform:none}}
+ .market .listing-grid .cover .art{transition:scale .32s,opacity .26s}
+ @media(hover:hover) and (pointer:fine){
+   .market.bazaar .product:hover .cover .art{scale:1.018}
+ }
+ @media(pointer:coarse){
+   .market.bazaar .product-wrap{transition:scale .29s cubic-bezier(.2,1.7,.4,1)}
+   .market.bazaar .product-wrap:has(.product:active){scale:.97;transition-duration:90ms}
+ }
+ .market.bazaar .listing-grid .grid-move,.market .filter-tags .tag-move{transition:transform .28s cubic-bezier(.22,.72,.21,1)}
+ .market .filter-tags .tag-leave-active{transition:scale .18s,opacity .18s}
+ .market .grid-enter-active{transition:scale .22s,opacity .22s,translate .22s;transition-delay:var(--enter-delay,0ms)}
+ .grid-enter-from{opacity:0;scale:.98;translate:0 6px}
+ .tag-leave-to{opacity:0;scale:.53}
+ .detail .discount del{position:relative;text-decoration:none}
+ .detail .discount del::after{content:'';background:currentColor;position:absolute;inset:50% 0 auto;height:1px;transform-origin:left;animation:strike-price .25s both}
+ @keyframes strike-price{from{scale:0 1}}
+ .detail .discount>.price{animation:price-in .29s .1s backwards}
+ @keyframes price-in{from{translate:0 8px;opacity:.4}}
+ .market .detail .state-flag.stamp{animation:stamp .34s ease-out}
+ @keyframes stamp{from{scale:1.65;rotate:-15deg;opacity:0}65%{scale:.89;rotate:4deg}}
+ .market .zoom-area.gesture:not(.moving) img{transition:transform .2s ease-out}
+ .privacy input[type=checkbox]::before{transition:translate .18s cubic-bezier(.22,1.5,.5,1),background .18s}
+ button.confirmed:not([aria-busy=true])::after{animation:tick-check .23s ease-out}
+ @keyframes tick-check{from{opacity:.2;scale:.55}70%{scale:1.18}}
+}
+html[data-light-motion] .moving-pill::before,html[data-light-motion] :is(.cover .art,.grid-enter-active,.grid-move,.tag-move,.discount>.price,.stamp){transition:none!important;animation:none!important}

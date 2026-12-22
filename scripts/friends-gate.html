@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffda32">
+  <title>校易集 · 好友试用</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#faf9f4;color:#282216;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;padding:18px}
+    main{width:min(100%,394px);background:white;border-radius:26px;box-shadow:0 20px 65px #67532312;overflow:hidden;border:1px solid #ede6d5}
+    header{display:flex;gap:10px;font-size:21px;align-items:center;font-weight:800;padding:22px 24px;background:#ffda32}
+    header span{font-size:13px;margin-left:auto;font-weight:600}
+    form{padding:25px}
+    h1{font-size:24px;line-height:1.35;margin:0 0 8px}
+    p{font-size:14px;margin:0 0 18px;color:#695f4f}
+    label{font-size:14px;font-weight:650}
+    input,button{font:inherit;border-radius:13px;width:100%;padding:12px 14px}
+    input{margin:6px 0;border:1px solid #dcd4c0;letter-spacing:.1em;outline-color:#ba8700}
+    button{font-weight:750;background:#ffda32;border:0;cursor:pointer;margin-top:10px;color:#241d0e}
+    button:hover{background:#ffce00}
+    small{display:block;color:#736958;font-size:12px;margin-top:15px}
+    [role=alert]{color:#a52c17;margin:0}
+  </style>
+</head>
+<body>
+  <main>
+    <header>LOGO 校易集<span>好友试用</span></header>
+    <form action="/invite" method="post">
+      <h1>来逛逛同学的闲置</h1>
+      <p>输入朋友发来的邀请码，进入后可以注册自己的账号、发布闲置、预约见面。</p>
+      <label for="code">邀请码</label>
+      <input id="code" name="code" maxlength="24" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="输入邀请码" required>
+      ERROR_MESSAGE
+      <button>进入校易集</button>
+      <small>这是临时试用入口。请使用单独的密码，约在校内公共地点见面。</small>
+    </form>
+  </main>
+</body>
+</html>

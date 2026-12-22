@@ -1,0 +1,56 @@
+/* Keep the search controls in the same DOM when they pin, preserving focus and IME input. */
+html[data-skin] .news-line {padding-block:0;font-size:12px;margin-block:2px}
+html[data-skin] .news-line button{min-height:32px}
+.news-line.mini span,.news-line.mini strong{display:none}
+html[data-skin] .news-line.mini {justify-content:flex-end;background:transparent;gap:4px}
+html[data-skin] .news-line.mini {width:fit-content;margin-inline:auto;padding:0;background:var(--dim);border-radius:20px}
+html[data-skin] .news-line.mini button{min-height:28px;padding:3px 10px;color:var(--ink);font-size:12px}
+html[data-skin] .news-line.mini .news-expand::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--action);margin-right:6px}
+.market.bazaar .billboard.pinned {isolation:auto;overflow:visible;z-index:18}
+.market.bazaar .billboard.pinned>div {position:fixed;top:var(--header-height);left:50%;translate:-50% 0;z-index:18;width:min(680px,96vw);padding:4px;border-radius:17px;background:var(--action);box-shadow:0 5px 22px #36220b1a}
+.market.bazaar .billboard.pinned :is(.sun-label,h1){display:none}
+.market.bazaar .billboard.pinned.searching{z-index:30}
+.market.bazaar .showcase .rank-tabs {flex:1;min-width:0;max-width:380px;background:color-mix(in srgb,var(--paper) 78%,transparent)}
+html[data-skin] .market.bazaar .showcase .rank-tabs button{padding:0;font-size:13px;min-height:36px;color:var(--ink)}
+html[data-skin] .market.bazaar .showcase .rank-tabs button[aria-pressed=true]{color:var(--on-action)}
+.market.bazaar .showcase .rank-tabs:before{border-radius:12px}
+.market.bazaar .feed-tabs .result-line {font-size:12px;margin:0;padding:5px 7px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.market.bazaar .listing-grid .cover{background:var(--dim);border-radius:14px 14px 10px 10px}
+.market .listing-grid .cover .viewed{position:absolute;bottom:6px;left:7px;background:#282315b8;border-radius:8px;padding:2px 6px;color:white;z-index:1;font-size:11px}
+.market .quick-peek .full-title{overflow-wrap:anywhere;white-space:normal;display:block;max-height:none}
+.market.bazaar .skeleton .product{pointer-events:none}
+.market .skeleton .product :is(.cover,.info>strong,.price,.metrics,.place-block,.seller-row){color:transparent!important;background:var(--dim);border-radius:9px}
+.market .skeleton .product .price{width:45%}
+.market .skeleton .product .metrics{min-height:18px;width:84%}
+.market .skeleton .product .place-block{min-height:32px;width:75%}
+html[data-skin] dialog:not(.zoom)::backdrop{backdrop-filter:blur(5px);background:linear-gradient(170deg,#201e163d,#1b191282)}
+@media(max-width:760px){
+ .market.bazaar .explore-strip{margin-block:0}
+ .market.bazaar .sections{margin-block:0 4px}
+ .market.bazaar .feed-tabs{margin-block:2px 5px;gap:4px}
+ .market.bazaar .feed-tabs .result-line{padding:3px 4px;font-size:11px}
+ .market.bazaar .market-extras.compact:empty{display:none}
+ .market.bazaar .market-extras.compact{margin-block:0}
+}
+@media(max-width:660px){
+ html[data-skin] .market.bazaar .hot-hero .billboard{height:58px}
+ .market.bazaar .showcase .rank-tabs button{white-space:nowrap}
+ .market.bazaar .feed-tabs button:not(.toggle-filters,.card-mode){font-size:13px}
+ html[data-skin] .market.bazaar>header nav button.active::before{opacity:0}
+ html[data-skin] .market.bazaar>header nav button.active{color:#392f18}
+ html[data-skin=dark] .market.bazaar>header nav button.active svg{color:#392f18;fill:var(--action)}
+}
+@media(max-width:360px){
+ .market.bazaar .feed-tabs button:not(.toggle-filters,.card-mode){font-size:12px}
+ .market.bazaar .feed-tabs .toggle-filters svg{display:none}
+ html[data-skin] .market.bazaar .showcase .rank-tabs button{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html[data-skin] .market.bazaar>header nav .nav-add b,.market.bazaar>header>.publish{transition:scale .35s cubic-bezier(.22,1.9,.48,1),margin .2s}
+ html[data-skin] .market.bazaar>header nav .nav-add:active b,.market.bazaar>header>.publish:active{scale:.84;transition-duration:75ms}
+ .market .skeleton .product{animation:card-pulse 1.1s ease-in-out infinite alternate}
+ @keyframes card-pulse{to{opacity:.5}}
+ .market .heart.burst:not([aria-busy=true])::before,.market .sticky-actions button.burst:not([aria-busy=true])::after{content:"";position:absolute;inset:50% auto auto 50%;width:5px;height:5px;border-radius:50%;pointer-events:none;box-shadow:0 -20px #ed9c00,14px -14px #fb5966,20px 0 #ffcf2e,14px 14px #fd8847,0 20px #fb5966,-14px 14px #ffb100,-20px 0 #fd8847,-14px -14px #ffcc0;animation:fav-spark .58s ease-out both}
+ @keyframes fav-spark{from{scale:.35}to{scale:1.45;rotate:23deg;opacity:0}}
+ .market .sticky-actions button.burst svg{animation:heart-pop .42s ease}
+}

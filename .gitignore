@@ -1,0 +1,39 @@
+# npm and generated files
+node_modules/
+.npm-cache/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+_logs/
+/xiaoyiji-render.zip
+*.dump
+*.backup
+*.pgpass
+*.pem
+*.key
+_update-notifier-last-checked
+
+# Local settings and uploaded files
+.env
+.env.*
+!.env.example
+backend/uploads/
+.campus-backups/
+.campus-dev/
+.campus-releases/
+.campus-trial.json
+.campus-ops/
+.campus-dev.json
+.local-mail/
+.campus-phone
+校易集手机扫码.png
+.campus-friends
+校易集好友邀请.txt
+校易集好友扫码.png
+backend/src/generated/
+
+# Editor and OS files
+.idea/
+.DS_Store
+Thumbs.db

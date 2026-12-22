@@ -1,0 +1,52 @@
+{
+  "name": "campus-market",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "engines": {
+    "node": ">=22.13.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "dev": "node scripts/devbox.mjs",
+    "start": "node backend/dist/server.js",
+    "test:render": "node scripts/devbox.mjs scripts/render-check.mjs",
+    "dev:prepare": "node scripts/devbox.mjs prepare",
+    "trial:publish": "node scripts/release.mjs publish",
+    "trial:rollback": "node scripts/release.mjs rollback",
+    "share": "npm run build && node backend/dist/share.js",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "node scripts/devbox.mjs --import tsx --test backend/test/*.test.ts",
+    "test:community": "node scripts/devbox.mjs --import tsx scripts/community-check.mjs",
+    "test:built": "node scripts/devbox.mjs --import tsx scripts/check-built.mjs",
+    "test:motion": "node scripts/devbox.mjs --import tsx scripts/check-built.mjs motion",
+    "test:flow": "node scripts/devbox.mjs --import tsx scripts/check-built.mjs flow",
+    "test:experience": "node scripts/devbox.mjs --import tsx scripts/check-built.mjs experience",
+    "test:details": "node scripts/devbox.mjs --import tsx scripts/details-check.mjs",
+    "test:plus": "node scripts/devbox.mjs --import tsx scripts/plus-check.mjs",
+    "test:controls": "node scripts/controls-check.mjs",
+    "test:ui": "node scripts/devbox.mjs scripts/acceptance.mjs",
+    "test:trial": "node scripts/devbox.mjs --import tsx scripts/trial-check.mjs",
+    "test:map": "node scripts/devbox.mjs scripts/map-check.mjs",
+    "start:local": "node scripts/start-local.mjs",
+    "admin:grant": "npm run admin:grant -w backend --",
+    "backup": "node scripts/backup.mjs",
+    "backup:drill": "node scripts/devbox.mjs scripts/backup-drill.mjs",
+    "restore:mirror": "node scripts/backup.mjs restore-mirror",
+    "restore": "node scripts/backup.mjs restore",
+    "db:check": "npm run db:check -w backend",
+    "db:generate": "npm run db:generate -w backend",
+    "db:migrate": "npm run db:migrate -w backend",
+    "db:deploy": "npm run db:deploy -w backend",
+    "db:seed": "npm run db:seed -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "playwright-core": "^1.66.1",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,17 @@
+.trip-block{font-size:14px;border:1px solid var(--line);background:var(--raised);border-radius:16px;padding:16px;margin:12px 0;min-width:0;overflow-wrap:anywhere}
+.trip-block p{margin:8px 0;line-height:1.6}
+.trip-line,.trip-controls,.route-stop{display:flex;align-items:center;gap:8px}
+.trip-line,.trip-controls{flex-wrap:wrap;justify-content:space-between}
+.trip-line strong{padding:5px 9px;border-radius:10px;color:var(--accent);background:var(--wash);font-size:13px}
+.route-stop{line-height:1.5;margin:8px 0}
+.route-stop b{display:grid;place-items:center;flex:none;background:var(--action);color:var(--on-action);font-size:12px;border-radius:7px;width:23px;height:23px}
+.route-stop+.route-stop b{background:var(--ink);color:var(--paper)}
+.trip-controls:not(:empty){justify-content:flex-end;margin-top:14px}
+.market .trip-controls button{border-radius:12px;padding:9px 14px;min-height:40px;font-size:14px}
+.trip-controls button:not(.publish){background:var(--dim)}
+.delivery-entry{display:inline-flex;align-items:center;gap:5px;background:var(--wash)}
+.delivery-entry svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:500px){
+ .trip-block{padding:12px}
+ .market .trip-controls button{padding:9px 10px}
+}
