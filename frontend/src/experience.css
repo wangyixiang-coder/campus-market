@@ -1,0 +1,68 @@
+html[data-skin=light]{
+  --bg:#faf9f5;--dim:#f4f2eb;--wash:#fff5cb;--action:#ffda32;--line:#ece8db;
+  --shadow:0 3px 16px rgba(71,53,12,.05)
+}
+html[data-skin=light] .market.bazaar .billboard{background:linear-gradient(115deg,#ffda32 0%,#ffe875 62%,#fff2b9)}
+html[data-skin=light] .market.bazaar .hot-hero .billboard{background:transparent}
+.market.bazaar .sun-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%;line-height:1.5}
+.market .sun-label i{display:inline-block;margin-right:6px}
+.market.bazaar .explore-strip{gap:8px;justify-content:flex-start}
+.explore-strip .more-tools{order:3;background:var(--dim)}
+.explore-strip .topics,.explore-strip .subscribe{order:4}
+.explore-strip .map-entry{margin-left:auto}
+.market.bazaar .product .info{padding:14px}
+.market .product .cost{display:flex;gap:6px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.market .product .price{font-size:21px;letter-spacing:-.4px;font-weight:800}
+.market .cost small{font-size:12px}
+.market .product .meta{gap:4px;font-size:13px}
+.market .product .seller-row{gap:6px}
+.market .product .seller-row time{white-space:nowrap}
+.market .product .metrics.mini{justify-content:flex-start;gap:12px}
+.market .product .metrics.mini b{margin-left:auto}
+.market.bazaar .sections:not(.expanded-sections){grid-template-columns:repeat(5,minmax(0,1fr))}
+.market.bazaar .sections:not(.expanded-sections) button{flex-direction:row;min-height:54px}
+@media(max-width:760px){.market.bazaar .sections:not(.expanded-sections) button{flex-direction:column}}
+.market.bazaar .heart{width:37px;height:37px;display:grid;place-items:center}
+.market .rescheduling{margin:10px 0;font-size:14px}
+.market .rescheduling>button,.market .suggestions button.highlight{background:var(--wash);padding:10px 14px;border-radius:12px}
+.market .undo{background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 8px 6px 16px;border-radius:16px;box-shadow:var(--shadow);font-size:14px}
+.market .undo button{background:var(--action);color:var(--on-action);border-radius:11px;font-weight:700;padding:9px 15px}
+.floating-undo{position:fixed;bottom:calc(28px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:65;width:max-content;max-width:92vw}
+.inline-undo{position:sticky;bottom:0;margin:10px 0;z-index:5}
+.market .queries .suggestions{max-height:180px;overflow:auto}
+.market.bazaar button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+  .market .heart.saved svg{animation:heart-pop .36s ease-out}
+  @keyframes heart-pop{0%{transform:scale(.75)}45%{transform:scale(1.32) rotate(-7deg)}100%{transform:scale(1)}}
+  .market.bazaar :is(.inbox,.trades,.sections,.qdu[open],.floating-undo,.filter-panel,.undo,.products:not(.skeleton)){animation:enter-content .22s ease-out}
+  @keyframes enter-content{from{opacity:.25;translate:0 5px}to{opacity:1;translate:0 0}}
+}
+@media(max-width:760px){
+  .market.bazaar .explore-strip{justify-content:space-between}
+  .market.bazaar .explore-strip .map-entry{margin-left:0}
+  .explore-strip .rank-tabs{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .market.bazaar .explore-strip :is(.more-tools,.delivery-entry){flex:1;justify-content:center;min-height:38px}
+  .market.bazaar .topics{flex-basis:100%;overflow-x:auto;flex-wrap:nowrap}
+  .market.bazaar .product .info{padding:10px}
+  .market.bazaar .product .info .price{font-size:18px}
+  .market.bazaar .product .meta{font-size:12px}
+  .market.bazaar .metrics.mini{gap:5px}
+  .market.bazaar .heart{width:34px;height:34px}
+  .market.bazaar .sections{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}
+  .market.bazaar .sections button{flex:1 0 auto;min-width:60px;padding:9px 6px;font-size:12px}
+  .market .floating-undo{bottom:calc(88px + env(safe-area-inset-bottom))}
+  html.typing .market.bazaar header nav,html.typing .market.bazaar .to-top{display:none}
+  html.typing .market.bazaar dialog[open]{max-height:calc(var(--visible-height) - 18px);top:calc(var(--visible-top) + 9px);bottom:auto;margin-block:0;scroll-padding-block:40px}
+  html.typing .market.bazaar .chat-open:has(.composer :focus){position:fixed;z-index:60;inset:var(--visible-top) 0 auto;height:var(--visible-height);max-height:none;overflow:auto;display:flex;flex-direction:column;background:var(--paper);margin:0;width:100%;padding:8px 12px 12px}
+  html.typing .chat-open:has(.composer :focus) .log{flex:1 0 70px;min-height:70px;height:auto}
+  html.typing .chat-open:has(.composer :focus) .contact-controls{display:none}
+  html.typing .chat-open:has(.composer :focus) .headline{margin:0}
+  html.typing .chat-open:has(.composer :focus) .subject{position:static;margin:4px 0;padding:5px 9px}
+  html.typing .chat-open:has(.composer :focus) .composer{margin:4px 0}
+  html.typing .chat-open:has(.composer :focus) .quick{margin-top:4px}
+  .market .chat-open .composer button{flex:none}
+  html[data-skin] .market :is(input,textarea,select){font-size:16px;min-width:0;scroll-margin-block:50px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important;scroll-behavior:auto!important}
+}

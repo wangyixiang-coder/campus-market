@@ -1,0 +1,24 @@
+.xy-panel,.xy-callout{border:1px solid var(--line);border-radius:20px;background:var(--paper);padding:clamp(14px,2.5vw,24px);margin:14px 0;min-width:0;overflow-wrap:anywhere}
+.xy-callout{background:var(--wash);padding:14px 18px;font-size:14px;line-height:1.65}
+.xy-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-block:12px;min-width:0}
+.xy-line :is(h2,h3,strong,b){margin-right:auto}
+.xy-line button,.xy-entry button,.xy-callout button{padding:8px 12px;min-height:36px;border:1px solid var(--line);background:var(--raised);border-radius:12px;font-size:14px;font-weight:600}
+html[data-skin] .xy-line button[aria-pressed=true]{background:var(--action);color:var(--on-action);border-color:transparent}
+.xy-entry{padding:14px 0;border-top:1px solid var(--line);margin-top:12px;line-height:1.7;overflow-wrap:anywhere}
+.xy-entry summary{cursor:pointer;font-weight:700}.xy-entry :is(button,select){margin-block:6px}
+.xy-load{display:grid;gap:12px;margin:25px 0;min-width:0}
+.xy-load i{display:block;background:linear-gradient(105deg,var(--line),var(--raised),var(--line));background-size:250% 100%;animation:xy-glow 1.7s ease infinite;height:15px;border-radius:10px}
+.xy-load i:first-child{height:128px;border-radius:18px}.xy-load i:last-child{width:60%}
+@keyframes xy-glow{to{background-position:250% 0}}
+@media(prefers-reduced-motion:reduce){.xy-load i{animation:none}}
+@media(max-width:660px){
+ html[data-skin] .market.bazaar header nav{padding-bottom:calc(6px + env(safe-area-inset-bottom));box-shadow:0 -5px 24px #45391510;border-radius:20px 20px 0 0}
+ html[data-skin] .market.bazaar header nav .nav-add b{height:46px;width:46px;border-radius:16px;box-shadow:0 2px 0 #dbaa08,0 4px 10px #ad720729;border:2px solid var(--paper);margin-top:-24px;transition:transform .16s}
+ @media(prefers-reduced-motion:no-preference){html[data-skin] .market.bazaar header nav .nav-add:active b{transform:translateY(2px)}}
+ .market.bazaar header nav button:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+ .market.bazaar{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+ .xy-line button{font-size:13px;padding:8px 10px}
+}
+.market .xy-distance{font-size:12px;display:block;margin:5px 0;color:var(--mute)}
+.market .xy-line select{max-width:100%}
+.market .xy-panel input{min-width:0;max-width:100%}

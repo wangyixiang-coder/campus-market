@@ -1,0 +1,45 @@
+.listing-grid .product :is(.picture-count,.tag,.state-flag){pointer-events:none;z-index:3}
+.gallery-cover{touch-action:pan-y pinch-zoom}
+.motion-layer.heart-dot{border-radius:50%;background:#f04c5c}
+.filter-number{display:inline-grid;place-items:center;font-size:11px;min-width:16px;height:16px;background:var(--action);color:var(--on-action);border-radius:10px}
+@media(prefers-reduced-motion:no-preference){
+ .market .listing-grid .viewed{transform-origin:left bottom;animation:seen-in .21s ease-out}
+ @keyframes seen-in{from{opacity:0;scale:.35 .85}}
+ html:not([data-light-motion]) button:is(.primary,.publish,.nav-add,.camera,.search-switch,.talk) :is(svg,b[aria-hidden=true]){translate:var(--mag-x,0px) var(--mag-y,0px);transition:translate .16s ease-out}
+ html[data-skin] button:is(.primary,.publish,.clean,.talk,.trade-actions button):enabled:active{translate:0 2px;box-shadow:inset 0 2px 3px #3e290819;transition-duration:80ms}
+ html[data-skin] button:has(>.submit-text){clip-path:inset(-12px round 13px);transition:clip-path .2s ease,translate .16s,box-shadow .16s}
+ html[data-skin] button[aria-busy=true]:has(>.submit-text){clip-path:inset(0 max(0px,50% - 24px) round 24px)}
+ .success-toast>b{animation:counter-in .18s ease-out}
+ @keyframes counter-in{from{scale:.72}}
+ .market.bazaar>:is(.listing-grid,.explore-strip,.sections){transition:scale .25s,filter .25s;transform-origin:center top}
+ .market.bazaar>.listing-grid>.product-wrap{transform-origin:center top}
+ .market.bazaar:has(dialog:modal)>.listing-grid{filter:brightness(.92)}
+ .market.bazaar:has(dialog:modal)>.listing-grid>.product-wrap{scale:.988}
+ .market.bazaar:has(dialog:modal)>.explore-strip,.market.bazaar:has(dialog:modal)>.sections{scale:.988;transform-origin:center top;filter:brightness(.92)}
+}
+
+.market.bazaar .billboard input[type=search]::-webkit-search-cancel-button{display:none}
+html[data-skin] .market.bazaar .billboard form button.erase-query-btn{display:grid;place-items:center;min-width:28px;width:28px;min-height:36px;height:36px;flex:none;background:transparent;color:var(--mute);padding:0;font-size:20px}
+.motion-layer.erase-query{display:flex;align-items:center;white-space:nowrap;color:var(--ink)}
+@media(max-width:660px){
+ html[data-skin] .market.bazaar .billboard.searching form::before{box-shadow:none}
+ html[data-skin] .market.bazaar .billboard.searching .queries>div{align-items:center;margin:12px 0 18px}
+ html[data-skin] .market.bazaar .billboard.searching .queries>div>b{flex:1 0 100%;color:var(--ink);font-size:15px}
+ html[data-skin] .market.bazaar .billboard.searching .queries{padding-inline:6px}
+ html[data-skin] .market.bazaar .billboard.searching .queries .fold-queries{display:none}
+ html:has(.bazaar .billboard.searching){overflow:hidden}
+ html[data-skin] .market.bazaar .hero-area:has(.searching){isolation:auto;translate:none!important;transform:none!important;animation:none!important}
+ html[data-skin] .market.bazaar .billboard.searching{z-index:150;isolation:auto;overflow:visible}
+ html[data-skin] .market.bazaar .billboard.searching>div{position:fixed;inset:var(--visible-top,0px) 0 auto;z-index:151;translate:none;width:100%;max-width:none;height:var(--visible-height,100dvh);padding:calc(10px + env(safe-area-inset-top)) 12px 12px;border-radius:0;background:linear-gradient(var(--action),var(--paper) calc(105px + env(safe-area-inset-top)));display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain}
+ html[data-skin] .market.bazaar .billboard.searching :is(h1,.sun-label){display:none}
+ html[data-skin] .market.bazaar .billboard.searching form{translate:none;flex:none;width:100%;gap:4px;padding-inline:9px 5px}
+ html[data-skin] .market.bazaar .billboard.searching form button.search-switch{display:grid;width:32px}
+ html[data-skin] .market.bazaar .billboard.searching .queries{position:relative;inset:auto;margin-top:15px;width:100%;max-height:none;box-shadow:none;border:none;flex:1;min-height:80px}
+ html[data-skin] .market.bazaar .billboard.searching form input[type=search]{font-size:16px;min-width:0}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+ html.typing .market.bazaar .chat-open,html.typing .market.bazaar .billboard.searching>div{transition:height .14s ease-out,top .14s ease-out}
+ html.typing .market.bazaar dialog[open]:not(.pulling-sheet){transition:translate .24s,max-height .14s,top .14s}
+ html.typing .market.bazaar .chat-open .composer:focus-within{position:sticky;bottom:0;z-index:2;background:var(--paper)}
+ .success-toast:popover-open{bottom:calc(18px + max(78px,var(--keyboard-height,0px)));transition:bottom .16s}
+}

@@ -1,0 +1,82 @@
+/* Shared brand and selection states */
+html[data-skin]{--action:#ffda32;--on-action:#29210d;--hover:#ffca05}
+html[data-skin=dark]{--paper:#282720;--line:#4f4b3e;--mute:#d3cbb9;--shadow:0 6px 22px #0003}
+html[data-skin=dark] .market img.art.real{filter:brightness(.89)}
+html[data-skin=dark] .market .product{box-shadow:var(--shadow)}
+html[data-skin=dark] .market .product .tag{color:var(--ink);background:#201f19ee}
+html[data-skin=dark] .market .showcase .copy{background:var(--paper)}
+html[data-skin=dark] .market .showcase .copy strong{color:var(--ink)}
+html[data-skin] .market :is(.xy-line,.qdu-quick,.calendar-grid,.sections,.rank-tabs,.contact-controls) button[aria-pressed=true],
+html[data-skin] .market .peek.chosen{background:var(--action);color:var(--on-action);border-color:transparent}
+.market .feed-tabs [aria-pressed=true]:after{background:var(--action)}
+.market .change-price{display:block;color:var(--accent);font-weight:700;font-size:13px;margin:5px 0}
+.market .art.low-res{position:absolute;inset:0 auto auto 0;width:100%;object-fit:cover;filter:blur(9px);pointer-events:none}
+.market .art.low-res+.art.shimmer{opacity:0}
+.market .art.real{transition:opacity .24s ease}
+.market .product{-webkit-touch-callout:none;user-select:none}
+.market .product .seller-row{padding-right:30px}
+html[data-skin] .market .peek{position:absolute;right:5px;bottom:5px;min-width:34px;height:34px;border-radius:12px;letter-spacing:1px;background:var(--paper);color:var(--mute);font-weight:800}
+.market .peek:hover{box-shadow:0 0 0 2px var(--action)}
+.market .market-extras{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0}
+.market .market-extras .guide-link{margin-left:auto}
+.market .market-extras .guide{flex:1 1 100%;margin:4px 0}
+.market .market-extras:empty{display:none}
+.market .market-extras details{padding:6px 10px;font-size:13px;margin:0;max-width:100%;border-radius:12px}
+.market .market-extras details[open]{flex:1 1 100%}
+.market summary{cursor:pointer}
+.market .presets{grid-column:1/-1;border-top:1px solid var(--line);padding-top:6px}
+.market .presets input{min-width:0;flex:1;max-width:240px}
+.market .presets span{display:inline-flex;max-width:100%;overflow-wrap:anywhere}
+.market .compare-btn{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);z-index:12;box-shadow:0 5px 25px #382b1540;padding:11px 18px;border-radius:24px}
+html[data-skin] .market dialog.xy-popup{margin:auto;padding:22px;border-radius:23px;border:1px solid var(--line);width:min(480px,93vw);max-height:86dvh;overflow:auto;overflow-wrap:anywhere;background:var(--paper);color:var(--ink);box-shadow:0 20px 50px #1811002e}
+.market .quick-peek .art{width:100%;height:min(30dvh,260px);object-fit:contain;border-radius:14px}
+.market .peek-close{margin-left:auto}
+html[data-skin] .market dialog.compare-sheet{width:min(840px,94vw)}
+.market .comparison{display:grid;grid-auto-columns:minmax(142px,1fr);grid-auto-flow:column;overflow:auto;gap:10px;padding-block:12px}
+.market .comparison>div{display:grid;grid-template-rows:105px 48px auto auto auto auto auto;grid-row:span 7;grid-template-rows:subgrid;gap:12px;padding:6px;min-width:0;background:var(--raised);border-radius:15px;overflow-wrap:anywhere}
+.market .comparison .art{width:100%;height:105px;object-fit:cover;border-radius:12px}
+.market .comparison button{text-align:left;font-weight:650;overflow-wrap:anywhere;min-width:0}
+.market .comparison button:last-child{background:var(--dim);border-radius:12px;text-align:center;padding:8px 0;font-size:13px}
+@media(prefers-reduced-motion:no-preference){
+ .market .heart.burst svg{animation:heart-pop .42s ease}
+ .market .heart.burst:not([aria-busy=true]):after,.market .heart.burst:not([aria-busy=true]):before{content:'✦';position:absolute;inset:0;display:grid;place-items:center;color:var(--action);font-size:14px;pointer-events:none;animation:star-pop .64s both;text-shadow:-18px -11px var(--action),13px -14px #ffb800,15px 17px #ffda32,-14px 18px #f3ae06}
+ .market .heart.burst:after{animation-delay:.06s;rotate:45deg}
+ .market.bazaar header,.market.bazaar header nav{transition:transform .22s ease}
+}
+@keyframes heart-pop{0%{transform:scale(.68)}40%{transform:scale(1.34) rotate(-7deg)}68%{transform:scale(.9) rotate(3deg)}86%{transform:scale(1.06)}100%{transform:none}}
+@keyframes star-pop{0%{transform:scale(.3);opacity:0}35%{opacity:1}100%{transform:scale(1.85);opacity:0}}
+@media(min-width:761px){
+ .market.bazaar>header{position:sticky;z-index:20;top:0;background:var(--bg);padding-block:14px}
+}
+@media(max-width:760px){
+ .market.bazaar .compare-btn{bottom:calc(88px + env(safe-area-inset-bottom))}
+ .market.bazaar>header{padding-block:8px}
+ .market .market-extras{gap:5px;margin:4px 0}
+ .market .market-extras details{font-size:12px;padding:6px 7px}
+ .market .market-extras .todo summary b{font-size:12px;margin-left:2px}
+ .market.bazaar .explore-strip{gap:5px;margin:6px 0}
+ .market.bazaar .explore-strip :is(.more-tools,.delivery-entry,.pocket-entry){padding:6px;min-height:34px;font-size:12px;white-space:nowrap}
+ .market.bazaar .rank-tabs button{min-height:30px;padding:4px 1px;font-size:12px}
+ .market.bazaar .sections{margin:7px 0;padding:4px}
+ .market.bazaar .sections:not(.expanded-sections) button{min-height:44px;padding:5px 3px;gap:4px}
+ .market.bazaar .sections svg{width:18px;height:18px}
+ .market.bazaar .filters{margin:6px 0 10px}
+ .market.bazaar .feed-tabs{min-height:36px}
+ .market.bazaar .feed-tabs button{min-height:34px}
+ .market.bazaar .product .seller-row time{display:none}
+}
+@media(max-width:660px){
+ .news-line .collapsed,.market.bazaar .filters.compact,.market-extras.compact .guide-link{display:none}
+ .market .market-extras.compact:has(>.guide-link:only-child){display:none}
+ .market.bazaar .sections:not(.expanded-sections) button{min-width:0;flex:1 1 0;white-space:nowrap;font-size:clamp(11px,3vw,13px)}
+ .market.bazaar .market-extras .todo:not([open]){padding:5px 8px}
+ html[data-skin] .market.bazaar .hot-hero .billboard{height:60px;padding:8px 1%}
+ .market.bazaar .hot-hero .billboard :is(.sun-label,h1,img){display:none}
+ .market.bazaar .hot-hero .showcase .controls{margin-top:0}
+}
+@media(max-width:380px){
+ .market.bazaar .explore-strip :is(.delivery-entry,.pocket-entry,.more-tools){padding:5px 4px}
+ .market.bazaar .delivery-entry svg{display:none}
+ .market.bazaar .feed-tabs button{font-size:13px}
+ .market.bazaar .market-extras .guide-link{font-size:11px}
+}

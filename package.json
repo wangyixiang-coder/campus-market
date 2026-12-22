@@ -1,0 +1,23 @@
+{
+  "name": "campus-market",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "engines": {
+    "node": ">=22.13.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "start": "node backend/dist/server.js",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "db:deploy": "npm run db:deploy -w backend",
+    "admin:grant": "node backend/dist/grant-admin.js"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}

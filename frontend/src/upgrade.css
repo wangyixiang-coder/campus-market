@@ -1,0 +1,20 @@
+.explore-strip,.rank-tabs,.topics,.flags,.meet-spots,.contact-controls,.market .join-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.explore-strip{margin:16px 0;justify-content:space-between;font-size:14px}
+.rank-tabs{background:var(--wash);padding:4px;border-radius:15px;gap:2px}
+.explore-strip button,.meet-spots button,.contact-controls button{padding:7px 12px;min-height:36px;border-radius:12px;font-weight:620;color:var(--ink);transition:background .2s}
+.explore-strip button[aria-pressed=true],.explore-strip button:hover,.meet-spots button:hover{background:#ffda32;color:#2b210b}
+.topics button,.meet-spots button,.contact-controls button,.subscribe{background:var(--wash)}
+.flags{font-size:12px;gap:5px;margin:4px 0 10px}
+.flags:empty{display:none}
+.flags span{padding:3px 7px;border-radius:7px;background:var(--wash);color:var(--price);font-weight:680}
+.meet-spots,.contact-controls{font-size:13px;margin:10px 0}
+.market .join-line input,.market .batch input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#d09300}
+.risk{display:block;background:#fff2c9;color:#803809;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.5}
+@media(max-width:760px){
+  .explore-strip{gap:8px;margin:12px 0;font-size:12px}
+  .rank-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+  .explore-strip button{font-size:12px;white-space:nowrap;padding:6px;min-height:34px}
+  .topics{gap:4px;max-width:100%}
+  html[data-skin] .market.bazaar nav .nav-add b{border-radius:50%;height:48px;width:48px;background:#ffda32;color:#292112;box-shadow:0 0 0 4px var(--paper),0 5px 14px #ad720733}
+  .market.bazaar header>.phone-link{padding:4px}
+}

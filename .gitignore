@@ -1,0 +1,17 @@
+node_modules/
+dist/
+backend/src/generated/
+backend/uploads/
+.env
+.env.*
+.campus-*/
+.npm-cache/
+*.tsbuildinfo
+*.log
+*.dump
+*.backup
+*.zip
+*.pem
+*.key
+.DS_Store
+Thumbs.db

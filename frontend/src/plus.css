@@ -1,0 +1,26 @@
+.market .zoom-area.gesture{touch-action:none;overflow:hidden;display:grid;place-items:center}
+.market .zoom-area.gesture img{max-height:72dvh;object-fit:contain;transform-origin:center}
+.market.bazaar .billboard form button.camera{display:grid;place-items:center;background:transparent;color:#493905;flex:0 0 32px;padding:0;width:32px;height:35px}
+.market.bazaar .billboard button.camera svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}
+.billboard form input[hidden]{display:none!important}
+.why{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.loading-buddy{display:flex;align-items:center;justify-content:center;font-size:14px}
+.loading-buddy .buddy{width:62px;margin:0 8px}
+@media(max-width:720px){
+ .market.bazaar .guide-link{padding:4px 2px;font-size:12px}
+ html[data-skin] .market.bazaar .billboard{padding:13px 14px;min-height:0}
+ .market.bazaar .billboard h1{font-size:21px;margin:3px 0 9px}
+ .market.bazaar .billboard .sun-label{font-size:12px}
+ .market.bazaar header nav button.active svg{stroke-width:2.3;fill:#ffda32;stroke:currentColor}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:800px){
+ .market.bazaar header nav button.active svg{animation:select-tab .22s ease-out}
+ @keyframes select-tab{0%{transform:scale(.75)}55%{transform:translateY(-3px) scale(1.14)}100%{transform:none}}
+}
+.steps{display:flex;gap:6px;font-size:12px;margin:14px 0}.steps span{flex:1;border-top:4px solid #fac926;padding:6px 0}.steps .future{border-color:var(--line);color:var(--mute)}
+.trades .timeline{margin:0 0 0 8px;border-left:2px solid #f7ce36;padding:6px 12px;position:relative}.timeline:before{content:"";position:absolute;left:-5px;top:12px;border-radius:100%;background:#f7ce36;width:8px;height:8px}
+.won{display:flex;align-items:center;font-weight:700}.won .buddy{margin:0;width:60px}
+.news-line{max-width:1140px;margin:6px auto;display:flex;flex-wrap:wrap;gap:5px 12px;padding:8px 14px;align-items:center;background:#fff2b7;color:#453208;border-radius:12px;font-size:13px;overflow-wrap:anywhere}.news-line span{flex:1 1 220px}.news-line button{font-weight:700;background:transparent;color:inherit;border:0;cursor:pointer}
+@media(max-width:600px){.news-line{margin:5px 10px}.news-line span{order:3;flex-basis:100%}.news-line button{margin-left:auto}}
+.market.bazaar .pocket-entry{background:var(--wash);padding:8px 12px;border-radius:12px;font-size:13px;white-space:nowrap;font-weight:600}
+.market.bazaar .operations .task span{min-width:0;overflow-wrap:anywhere}

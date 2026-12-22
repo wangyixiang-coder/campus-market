@@ -1,0 +1,70 @@
+.market .cost,.market .seller-row,.market .filter-tags,.toast{align-items:center;gap:7px;display:flex}
+.market .seller-row{color:var(--mute);margin-top:10px;font-size:12px}
+.market .seller-row img,.market .seller-row b{object-fit:cover;background:var(--wash);width:24px;height:24px;color:var(--accent);border-radius:50%;flex:none;place-items:center;display:grid}
+.market .seller-row span{text-overflow:ellipsis;white-space:nowrap;min-width:0;overflow:hidden}
+.market .seller-row time,.market .cost small{white-space:nowrap;margin-left:auto;font-size:12px}
+.market .cost .price{overflow-wrap:anywhere;min-width:0}
+.market .vendor{border:1px solid var(--line);border-radius:16px;width:100%;padding:12px;font-size:14px}
+.market .vendor :is(img,b){width:34px;height:34px}
+.market .vendor time{font-size:13px}
+.market .picture-count,.photo-index,.state-flag{color:#fff8dc;background:#352b18e8;border-radius:10px;padding:5px 9px;font-size:12px;font-weight:650}
+.product .state-flag{position:absolute;top:12px;left:10px}
+.market .filter-tags{flex-wrap:wrap;margin:14px 0 8px}
+.market .filter-tags button,.study-note{background:var(--paper);border:1px solid var(--line);overflow-wrap:anywhere;border-radius:12px;max-width:100%;padding:8px 11px;font-size:13px}
+.market .to-top{background:var(--action);color:var(--on-action);z-index:3;border-radius:50%;width:42px;height:42px;font-size:24px;position:fixed;bottom:26px;right:16px;box-shadow:0 4px 15px #49340029}
+.enlarge{position:relative}
+.photo-index{position:absolute;bottom:24px;right:10px}
+.zoom-area{touch-action:pan-y;max-height:72dvh;overflow:auto}
+.zoom-area img{cursor:zoom-in;-webkit-user-select:none;user-select:none}
+.market .zoom-area.magnify{touch-action:auto}
+.market .zoom-area.magnify img{cursor:zoom-out;width:200%;max-width:none;max-height:none}
+.zoom-tools button{background:var(--wash);white-space:nowrap;margin-top:8px;font-size:13px}
+.card .buddy.hello{float:right;width:clamp(64px,18vw,80px);height:auto;margin:-3px 0 0 6px}
+.toast .buddy{width:38px;margin:0}
+.market .toast{z-index:5;white-space:nowrap}
+@media(max-width:660px){
+  .market.bazaar .billboard img{width:32%;max-height:48%}
+  .market.bazaar .filters{grid-template-columns:repeat(4,minmax(0,1fr));display:grid}
+  .market.bazaar .filters .chips{display:contents}
+  .market.bazaar .filters .chips+select{grid-area:2/4}
+  .market.bazaar .filters:has(.chips) .chips button{padding-inline:0}
+  .market .to-top{bottom:calc(90px + env(safe-area-inset-bottom))}
+  .market .seller-row{gap:4px;margin-top:6px}
+  .market .seller-row time,.market .cost small,.market .seller-row{font-size:11px}
+  .market .seller-row :is(img,b){width:20px;height:20px}
+  .market.bazaar .info{padding:10px}
+  .market.bazaar .cost{gap:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .market .heart.saved svg{animation:.32s ease-out bounce}
+  .market dialog[open],.market .toast .buddy,.market .queries{animation:.17s ease-out appear}
+}
+@keyframes bounce{
+  0%{scale:.75}
+  55%{scale:1.22}
+  to{scale:1}
+}
+@keyframes appear{
+  0%{opacity:0;translate:0 7px}
+  to{opacity:1;translate:0}
+}
+.market.bazaar .hot-hero{background:linear-gradient(112deg,#ffda32,#ffe77e 52%,#fff3bf);border-radius:28px;grid-template-columns:1.16fr minmax(0,1fr);gap:16px;padding:12px 16px 2px;display:grid}
+.market.bazaar .hot-hero .billboard{background:0 0;min-width:0;height:196px;padding:0 5%}
+.market.bazaar .hot-hero .billboard>div{width:100%}
+.market .detail .metrics{margin:0 0 14px}
+@media(min-width:661px){
+  .hot-hero .billboard>img{display:none}
+  .market.bazaar .hot-hero .billboard h1{font-size:clamp(23px,3vw,39px)}
+}
+@media(min-width:661px) and (max-width:960px){
+  .market.bazaar .hot-hero{grid-template-columns:1fr 1fr;gap:8px;padding:10px 10px 2px}
+  .market.bazaar .hot-hero .billboard{height:171px;padding:0 3%}
+  .market.bazaar .hot-hero .billboard form{gap:6px;padding-left:9px}
+  .market.bazaar .hot-hero .billboard button{padding:0 12px}
+}
+@media(max-width:660px){
+  .market.bazaar .hot-hero{border-radius:21px;flex-direction:column;gap:0;padding:0 9px;display:flex}
+  .market.bazaar .hot-hero .billboard{border-radius:0;height:119px;padding:0 1%}
+  .market.bazaar .hot-hero .billboard img{right:0}
+  .market.bazaar .hot-hero .billboard form{border-radius:14px}
+}

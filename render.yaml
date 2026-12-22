@@ -1,0 +1,28 @@
+# Public trial. Review plans and database expiry before creating resources.
+services:
+  - type: web
+    name: xiaoyiji
+    runtime: node
+    plan: free
+    region: singapore
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --include=dev --include=optional && npm run build
+    startCommand: npm run db:deploy && exec node backend/dist/server.js
+    healthCheckPath: /api/ready
+    envVars:
+      - key: NODE_VERSION
+        value: "24.x"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: xiaoyiji-db
+          property: connectionString
+
+databases:
+  - name: xiaoyiji-db
+    plan: free
+    region: singapore
+    databaseName: xiaoyiji
+    user: xiaoyiji
+    ipAllowList: []
